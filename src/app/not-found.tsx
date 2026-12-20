@@ -1,33 +1,51 @@
 import Link from "next/link";
-import { BrandMark } from "@/components/BrandMark";
+import { ArrowDiscLink, DriftLockup } from "@/components/BrandMark";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#F6F7F9] px-6 text-center">
-      <div className="bg-white border border-slate-200 rounded-xl p-8 max-w-md w-full shadow-xs">
-        <div className="flex justify-center mb-5">
-          <BrandMark theme="light" />
+    <main className="min-h-screen bg-[#F4F5F3] text-[#111318] tick-grid-light flex flex-col justify-between px-4 sm:px-6 py-8">
+      <div className="max-w-5xl w-full mx-auto">
+        <Link href="/" aria-label="Drift home">
+          <DriftLockup variant="light" size="sm" />
+        </Link>
+      </div>
+
+      <div className="max-w-xl w-full mx-auto my-12 rounded-2xl border border-[#D6DBE2] bg-white shadow-[0_18px_48px_rgba(17,19,24,0.07)] overflow-hidden">
+        <div className="px-6 py-4 bg-[#0E1014] text-[#F4F5F3] flex items-center justify-between">
+          <span className="text-xs font-mono-tabular uppercase tracking-wider text-[#F26843] font-semibold">
+            Error 404 · Out of Range
+          </span>
+          <span className="text-xs font-mono-tabular text-[#A6AFBE]">
+            Chain 8453
+          </span>
         </div>
-        <p className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">404</p>
-        <h1 className="text-xl font-semibold text-[#0B1220] mb-2">Page not found</h1>
-        <p className="text-sm text-slate-600 mb-6">
-          That page does not exist. Head back to the home page or open the live Base LP desk.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link
-            href="/"
-            className="px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-[#0B1220] hover:bg-slate-50 transition-colors"
-          >
-            Back to home
-          </Link>
-          <Link
-            href="/app"
-            className="px-4 py-2.5 rounded-lg bg-[#0052FF] text-white text-sm font-medium hover:bg-[#0045D8] transition-colors"
-          >
-            Open Live Desk
-          </Link>
+
+        <div className="p-6 sm:p-8">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#111318]">
+            This desk route is outside our active ticks.
+          </h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#4B5563]">
+            The page you requested does not exist on Drift. Return to the
+            overview or jump straight into the live Base LP rebalance desk.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <ArrowDiscLink href="/app" variant="dark" size="md">
+              Open Live Desk
+            </ArrowDiscLink>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-full border border-[#D0D5DD] bg-[#F4F5F3] px-5 min-h-[48px] text-[15px] font-medium text-[#111318] hover:border-[#111318] transition-colors"
+            >
+              Back to Overview
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div className="max-w-5xl w-full mx-auto text-xs font-mono-tabular text-[#4B5563]">
+        Drift · Base LP Out-of-Range Guard &amp; Rebalance Desk
+      </div>
+    </main>
   );
 }

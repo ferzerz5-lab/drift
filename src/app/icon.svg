@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#0B1220"/>
-  <rect x="6" y="7" width="2.5" height="18" rx="1.25" fill="#94A3B8"/>
-  <rect x="23.5" y="7" width="2.5" height="18" rx="1.25" fill="#94A3B8"/>
-  <rect x="9.5" y="14.75" width="13" height="2.5" rx="1.25" fill="#38BDF8"/>
-  <circle cx="19" cy="16" r="3.5" fill="#0052FF" stroke="#FFFFFF" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <style>
+    .rail { stroke: #111318; stroke-opacity: 0.28; }
+    .bracket { stroke: #111318; }
+    .cursor { fill: #D94A26; }
+    @media (prefers-color-scheme: dark) {
+      .rail { stroke: #F4F5F3; stroke-opacity: 0.3; }
+      .bracket { stroke: #F4F5F3; }
+      .cursor { fill: #F26843; }
+    }
+  </style>
+  <line class="rail" x1="12" y1="24" x2="36" y2="24" stroke-width="2.2" stroke-linecap="square" />
+  <path class="bracket" d="M16 8H6V40H16" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter" />
+  <path class="bracket" d="M32 8H42V40H32" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter" />
+  <rect class="cursor" x="26.5" y="11" width="5.5" height="26" rx="1" />
 </svg>
